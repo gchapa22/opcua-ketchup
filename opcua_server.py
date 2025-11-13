@@ -1,4 +1,4 @@
-from opcua import Server, ua
+from opcua import Server
 import time
 
 server = Server()
@@ -24,9 +24,8 @@ old = myvar.get_value()
 try:
     while True:
         time.sleep(1)
-        # Update variable value periodically
+        # Refresh variable value periodically
         new_val = myvar.get_value()
-        # myvar.set_value(new_val)
         if new_val != old:
             print(f"Updated value of MyVariable: {new_val}")
         old = new_val

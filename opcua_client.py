@@ -1,5 +1,5 @@
 from opcua import Client
-import time
+import time, random
 
 client = Client("opc.tcp://localhost:4840/freeopcua/server/")
 
@@ -18,7 +18,7 @@ try:
     print(f"Initial value of MyVariable: {value}")
 
     # Write a new value to the variable
-    myvar.set_value(100.0)
+    myvar.set_value(random.random() * 100)
     print("Wrote new value to MyVariable.")
 
     # Read the updated value
